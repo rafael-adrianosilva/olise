@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube → MP3 Converter</title>
+  <meta name="description" content="Converta links do YouTube para MP3 em lote. Cole seus links e baixe rapidamente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Partículas de fundo animadas -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <h1>YT<span class="accent">2</span>MP3</h1>
+          <p class="subtitle">Conversor de YouTube para MP3</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Input Section -->
+    <main>
+      <section class="input-section glass-card" id="inputSection">
+        <div class="section-header">
+          <h2>Cole seus links</h2>
+          <p>Um link por linha — suporta até 20 links por vez</p>
+        </div>
+
+        <div class="textarea-wrapper">
+          <textarea
+            id="urlInput"
+            placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/...&#10;https://www.youtube.com/watch?v=..."
+            rows="6"
+            spellcheck="false"
+          ></textarea>
+          <div class="textarea-counter">
+            <span id="linkCount">0</span> link(s)
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-secondary" id="btnClear" title="Limpar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+            </svg>
+            Limpar
+          </button>
+          <button class="btn btn-primary" id="btnConvert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Converter para MP3
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section" id="resultsSection" style="display:none;">
+        <div class="results-header">
+          <h2>Conversões</h2>
+          <div class="results-actions">
+            <span class="status-summary" id="statusSummary"></span>
+            <button class="btn btn-accent" id="btnDownloadAll" style="display:none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              Baixar Todos
+            </button>
+          </div>
+        </div>
+
+        <div class="jobs-list" id="jobsList"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Feito com ♥ — Os arquivos são deletados automaticamente após 30 min</p>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
